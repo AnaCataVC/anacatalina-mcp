@@ -1,0 +1,49 @@
+name: Weekly Design System Drift Check
+
+on:
+  schedule:
+    - cron: "0 13 * * 1" # Every Monday at 13:00 UTC
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/DESIGN_SYSTEM.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-design-system:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compare docs/DESIGN_SYSTEM.md with anacatalina-homepage SSOT
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/AnaCataVC/anacatalina-homepage/main/docs/DESIGN_SYSTEM.md -o /tmp/upstream-design-system.md
+          ISSUE_TITLE="Design System drift detected against anacatalina-homepage"
+          EXISTING_ISSUE=$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" --json number --jq '.[0].number // empty')
+
+          if ! diff -u docs/DESIGN_SYSTEM.md /tmp/upstream-design-system.md > /tmp/design-diff.txt; then
+            echo "Drift detected:"
+            cat /tmp/design-diff.txt
+            BODY=$(printf "### Design System Drift Detected\n\n\`docs/DESIGN_SYSTEM.md\` differs from the canonical SSOT in \`AnaCataVC/anacatalina-homepage\`.\n\n\`\`\`diff\n%s\n\`\`\`" "$(head -n 120 /tmp/design-diff.txt)")
+            if [ -n "$EXISTING_ISSUE" ]; then
+              gh issue comment "$EXISTING_ISSUE" --body "$BODY"
+            else
+              gh issue create --title "$ISSUE_TITLE" --body "$BODY"
+            fi
+          elif [ -n "$EXISTING_ISSUE" ]; then
+            gh issue close "$EXISTING_ISSUE" --comment "Design System is back in sync with AnaCataVC/anacatalina-homepage."
+          else
+            echo "Design System is in sync with anacatalina-homepage."
+          fi

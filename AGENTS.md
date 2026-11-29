@@ -413,6 +413,7 @@ flowchart TD
 | **Cross-Repo Activity Audit** | `projects-hub` | Local sibling scans (`../*`) | `projects-hub` catalog | Script `npm run audit:projects` |
 | **Product Subdomains & CNAMEs** | `projects-hub` | `vercel.json` routes | Production users | Vercel DNS + Namecheap CNAMEs |
 | **MCP AI Tools & Vacancy Match** | `anacatalina-mcp` | `server.py`, `models/cv.py`, `data/cv_data.json` | Claude, Gemini, Cursor, AI agents | Streamable HTTP `/mcp` |
+| **Design System & Visual Tokens** | `anacatalina-homepage` | `docs/DESIGN_SYSTEM.md`, `src/styles/global.css`, `public/poppy-bg.svg` | `anacatalina-cv`, `projects-hub`, `anacatalina-mcp` | Weekly CI drift check (`design-system-drift.yml`) + local audits |
 
 ---
 

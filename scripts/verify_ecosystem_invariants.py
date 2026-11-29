@@ -162,12 +162,36 @@ def check_mcp_tool_catalog() -> List[str]:
     return errors
 
 
+def check_design_system_invariants() -> List[str]:
+    """Ensure templates/index.html and docs/DESIGN_SYSTEM.md follow unified Pastel-Tech invariants."""
+    errors = []
+    if not (ROOT_DIR / "docs" / "DESIGN_SYSTEM.md").exists():
+        errors.append("docs/DESIGN_SYSTEM.md is missing.")
+
+    html_path = ROOT_DIR / "templates" / "index.html"
+    if not html_path.exists():
+        return errors + ["templates/index.html not found."]
+
+    html = html_path.read_text(encoding="utf-8")
+    if "--border-focus: #C49BFF;" not in html:
+        errors.append("templates/index.html must use --border-focus: #C49BFF;")
+    for legacy in ("#BA8EFF", "154, 130, 232", "229, 115, 167"):
+        if legacy in html:
+            errors.append(f"Legacy color token '{legacy}' detected in templates/index.html")
+    if "mask-image: url('/poppy.svg')" not in html:
+        errors.append("templates/index.html must render .poppy-watermark via CSS mask-image: url('/poppy.svg')")
+    if re.search(r'href="https://(?:[a-z0-9-]+\.)?ana-catalina\.com[^"]*"\s+target="_blank"', html):
+        errors.append("Sibling *.ana-catalina.com links must not use target=\"_blank\" in templates/index.html")
+    return errors
+
+
 def run_all_checks() -> Tuple[bool, List[str]]:
     all_errors: List[str] = []
     all_errors.extend(check_zero_flags())
     all_errors.extend(check_path_privacy())
     all_errors.extend(check_identity_invariants())
     all_errors.extend(check_mcp_tool_catalog())
+    all_errors.extend(check_design_system_invariants())
     return (len(all_errors) == 0, all_errors)
 
 
@@ -183,6 +207,7 @@ def main() -> int:
     print("  - Path Privacy: 100% compliant (zero leaked user paths)")
     print("  - Candidate Identity Invariants: 100% compliant")
     print("  - FastMCP Tool Catalog: 10/10 registered tools verified")
+    print("  - Design System Parity: 100% compliant")
     return 0
 
 
