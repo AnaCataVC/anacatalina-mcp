@@ -433,7 +433,7 @@
     {
       "name": "AMI Claude Mods",
       "type": "personal",
-      "description": "Suite de 9 mods modulares, paneles reactivos y function hooks para Claude Desktop y Claude Code CLI con integración opcional con Amiga IA. Incluye orquestación de planes, control de cuota y sesión, medidores discretos, guardas Git/K8s e i18n.",
+      "description": "Suite de 7 mods modulares, paneles reactivos y function hooks para Claude Desktop y Claude Code CLI con integración opcional con Amiga IA. Incluye orquestación de planes, control de cuota y sesión, medidores discretos, guarda Cleanroom e i18n.",
       "technologies": [
         "Claude Desktop",
         "Claude Code CLI",
@@ -599,7 +599,7 @@
     {
       "name": "One UI Extra Widgets",
       "type": "personal",
-      "description": "Suite nativa de dieciséis widgets para pantalla de inicio y FlexWindow en Android con estética Samsung One UI, construida en Kotlin con Jetpack Glance, Jetpack Compose, efemérides astronómicas offline y telemetría 5G NR / Wi-Fi 6.",
+      "description": "Suite nativa de catorce widgets para pantalla de inicio y FlexWindow en Android con estética Samsung One UI, construida en Kotlin con Jetpack Glance, Jetpack Compose, efemérides astronómicas offline y telemetría 5G NR / Wi-Fi 6.",
       "technologies": [
         "Kotlin",
         "Jetpack Glance",
@@ -612,6 +612,22 @@
       ],
       "repo_url": "https://github.com/AnaCataVC/one-ui-extra-widgets",
       "demo_url": "https://one-ui-extra-widgets.ana-catalina.com"
+    },
+    {
+      "name": "PR Review Panel",
+      "type": "personal",
+      "description": "Aplicación nativa de bandeja del sistema para Windows (WPF / .NET 9) que muestra en tiempo real los Pull Requests de GitHub que esperan tu revisión o respuesta.",
+      "technologies": [
+        "C# 13",
+        ".NET 9",
+        "WPF",
+        "WinForms Tray",
+        "GitHub GraphQL API",
+        "GitHub CLI",
+        "xUnit"
+      ],
+      "repo_url": "https://github.com/AnaCataVC/pr-review-panel",
+      "demo_url": "https://pr-review-panel.ana-catalina.com"
     },
     {
       "name": "Prima Focus",
