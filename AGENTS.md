@@ -351,7 +351,8 @@ These items document deliberate architectural choices and operational boundaries
 
 8. **Cloud Run Request Timeout, Scale-to-Zero & Free-Tier Cost Guardrails:**
    - The Cloud Run service operates under scale-to-zero autoscaling (`min-instances: 0`) and request-based CPU allocation (`run.googleapis.com/cpu-throttling: true`).
-   - The service request timeout is strictly bounded to `timeoutSeconds: 300` (5 minutes) instead of the platform default (3600s / 1 hour). When external AI assistants (Cursor, Claude Desktop, Antigravity) connect over Streamable HTTP (`GET /mcp` streaming), persistent idle connections are severed after 5 minutes of inactivity rather than remaining open for 1 hour. This eliminates runaway billable instance accumulation and keeps monthly compute well within the Google Cloud Run Free Tier (180,000 vCPU-seconds / month), preventing billing spikes while preserving sub-5ms in-memory response latency for live evaluations and web showcase queries. Detailed post-mortem analysis: `docs/learning/cloud-run-mcp-cost-guardrails.md`.
+   - The service request timeout is strictly bounded to `timeoutSeconds: 300` (5 minutes) instead of the platform default (3600s / 1 hour).
+   - `SecurityAndRateLimitMiddleware` explicitly rejects `GET /mcp` with `405 Method Not Allowed` (`Allow: POST, DELETE`) per the MCP Streamable HTTP specification, because this read-only server sends no server-initiated push notifications. Without this guard, MCP clients keep idle `GET /mcp` SSE streams open for the full 300s timeout and reconnect every ~4s, exhausting the 180,000 vCPU-seconds/month Cloud Run Free Tier. `POST /mcp` and `DELETE /mcp` remain unaffected with sub-5ms in-memory latency. Detailed post-mortem analysis: `docs/learning/cloud-run-mcp-cost-guardrails.md`.
 
 ---
 

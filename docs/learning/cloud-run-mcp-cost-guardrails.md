@@ -55,7 +55,13 @@ gcloud run services update anacatalina-mcp \
 3. **Automatic Scale-to-Zero:** If an agent or human evaluator stops interacting, the idle connection closes at 300s instead of remaining pinned for 3,600s. The container immediately terminates to zero instances, preventing billing leakage.
 4. **Fast Cold Starts (<1.5s):** The service has `startup-cpu-boost: true` enabled, ensuring that when a new request arrives after scaling down, the instance initializes almost instantaneously.
 
-### 3. Client-Side Best Practice
+### 3. Follow-Up & Permanent Fix: Rejecting `GET /mcp` with `405 Method Not Allowed` (December 2026)
+
+Even with `timeoutSeconds: 300`, Cloud Run logs in November–December 2026 showed that MCP clients (`Go-http-client/2.0`, `Google`) continued reconnecting every ~4 seconds after each 300s timeout (`107,800s` in Nov 9–30 and `40,635s` in Dec 1–9), fragmenting the 1-hour blocks into 5-minute loops. Moreover, `FastMCP(stateless_http=True)` still routes `GET /mcp` to `_handle_get_request` and holds an SSE stream open.
+
+Per the MCP Streamable HTTP specification, servers that do not send server-initiated push notifications should return `405 Method Not Allowed` (`Allow: POST, DELETE`) on `GET /mcp`. `SecurityAndRateLimitMiddleware` in `server.py` now intercepts `GET /mcp` and returns `405` in ~1–2 ms, keeping `POST /mcp` (all 10 tools) and `DELETE /mcp` unaffected while eliminating idle 300s billing blocks entirely.
+
+### 4. Client-Side Best Practice
 
 When working locally or configuring AI editors (Cursor, Windsurf, Antigravity, Claude Desktop):
 - Toggle or disable the MCP connector in `mcp_config.json` (`"disabled": true` or omit) when not actively testing or developing MCP workflows to prevent unnecessary background polling from local development sessions.
