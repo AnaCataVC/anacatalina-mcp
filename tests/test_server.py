@@ -585,6 +585,15 @@ def test_mcp_endpoint_route_registered():
     assert len(mcp_routes) == 1, "/mcp route must be registered"
 
 
+def test_mcp_streamable_http_rejects_get_with_405():
+    """Verifies GET /mcp returns 405 Method Not Allowed to prevent idle 300s SSE billing loops."""
+    with TestClient(app) as client:
+        response = client.get("/mcp", headers={"Accept": "text/event-stream"})
+        assert response.status_code == 405
+        assert response.headers.get("allow") == "POST, DELETE"
+        assert response.headers.get("x-content-type-options") == "nosniff"
+
+
 def test_discovery_json_exposes_mcp_endpoint():
     """Tests that the JSON discovery payload exposes the mcp_endpoint field."""
     client = TestClient(app)

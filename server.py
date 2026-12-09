@@ -385,6 +385,20 @@ class SecurityAndRateLimitMiddleware:
             await send(message)
 
         path: str = scope.get("path", "")
+        method: str = scope.get("method", "")
+
+        # Reject GET /mcp with 405 Method Not Allowed per MCP Streamable HTTP spec:
+        # this read-only server pushes no server-initiated notifications, so keeping
+        # an idle GET SSE stream open until timeoutSeconds only causes Cloud Run billing loops.
+        if path == "/mcp" and method == "GET":
+            response = JSONResponse(
+                {"error": "Method Not Allowed: server-initiated SSE stream is not offered."},
+                status_code=405,
+                headers={"Allow": "POST, DELETE"},
+            )
+            await response(scope, receive, send_with_security_headers)
+            return
+
         if path == "/mcp" or path.startswith("/api/"):
             client_ip = self._extract_client_ip(scope)
             now = time.monotonic()
