@@ -433,7 +433,7 @@
     {
       "name": "AMI Claude Mods",
       "type": "personal",
-      "description": "Suite de 7 mods modulares, paneles reactivos y function hooks para Claude Desktop y Claude Code CLI con integraciÃ³n opcional con Amiga IA. Incluye orquestaciÃ³n de planes, control de cuota y sesiÃ³n, medidores discretos, guarda Cleanroom e i18n.",
+      "description": "Suite de 7 mods modulares, paneles reactivos y function hooks para Claude Desktop y Claude Code CLI con integración opcional con Amiga IA. Incluye orquestación de planes, control de cuota y sesión, medidores discretos, guarda Cleanroom e i18n.",
       "technologies": [
         "Claude Desktop",
         "Claude Code CLI",
@@ -519,7 +519,7 @@
     {
       "name": "Google Drive Work Sync",
       "type": "personal",
-      "description": "AplicaciÃ³n de escritorio nativa para Windows 11 (WinUI 3 / .NET 9) que sincroniza carpetas de trabajo y contexto de agentes IA hacia Google Drive mediante motor nativo Rust con BLAKE3 SIMD y Google Apps Script.",
+      "description": "Aplicación de escritorio nativa para Windows 11 (WinUI 3 / .NET 9) que sincroniza carpetas de trabajo y contexto de agentes IA hacia Google Drive mediante motor nativo Rust con BLAKE3 SIMD y Google Apps Script.",
       "technologies": [
         "C# 13",
         ".NET 9",
@@ -616,7 +616,7 @@
     {
       "name": "PR Review Panel",
       "type": "personal",
-      "description": "AplicaciÃ³n nativa de bandeja del sistema para Windows (WPF / .NET 9) que muestra en tiempo real los Pull Requests de GitHub que esperan tu revisiÃ³n o respuesta.",
+      "description": "Aplicación nativa de bandeja del sistema para Windows (WPF / .NET 9) que muestra en tiempo real los Pull Requests de GitHub que esperan tu revisión o respuesta.",
       "technologies": [
         "C# 13",
         ".NET 9",
@@ -678,7 +678,7 @@
     {
       "name": "Screen Health Guardian",
       "type": "personal",
-      "description": "AplicaciÃ³n de escritorio nativa y ultraligera para Windows que promueve la salud visual y postural monitoreando la actividad real del usuario con soporte multimonitor.",
+      "description": "Aplicación de escritorio nativa y ultraligera para Windows que promueve la salud visual y postural monitoreando la actividad real del usuario con soporte multimonitor.",
       "technologies": [
         "C#",
         ".NET 9",
@@ -708,7 +708,7 @@
     {
       "name": "Smart Calendar Manager",
       "type": "personal",
-      "description": "AplicaciÃ³n de escritorio nativa para Windows 11 (WinUI 3 / .NET 9) que une agendas laboral y personal vÃ­a feeds iCal secretos, bloquea disponibilidad sin OAuth y automatiza la preparaciÃ³n de videollamadas.",
+      "description": "Aplicación de escritorio nativa para Windows 11 (WinUI 3 / .NET 9) que une agendas laboral y personal vía feeds iCal secretos, bloquea disponibilidad sin OAuth y automatiza la preparación de videollamadas.",
       "technologies": [
         "C# 13",
         ".NET 9",
@@ -725,7 +725,7 @@
     {
       "name": "System Core Monitor",
       "type": "personal",
-      "description": "Panel interactivo de telemetrÃ­a HUD y suite de control de rendimiento para Windows en C# nativo (.NET WPF/XAML) en un Ãºnico ejecutable standalone de 585 KB sin dependencias externas.",
+      "description": "Panel interactivo de telemetría HUD y suite de control de rendimiento para Windows en C# nativo (.NET WPF/XAML) en un único ejecutable standalone de 585 KB sin dependencias externas.",
       "technologies": [
         "C# 13",
         ".NET 9",
@@ -742,7 +742,7 @@
     {
       "name": "Windows Icons Admin",
       "type": "personal",
-      "description": "Utilidad de alto rendimiento para Windows 10 y 11 que automatiza la personalizaciÃ³n masiva de carpetas, aplicaciones y nodos del sistema, con motor de reglas, codificador PNG a ICO nativo y refresco instantÃ¡neo del shell.",
+      "description": "Utilidad de alto rendimiento para Windows 10 y 11 que automatiza la personalización masiva de carpetas, aplicaciones y nodos del sistema, con motor de reglas, codificador PNG a ICO nativo y refresco instantáneo del shell.",
       "technologies": [
         "C# 13",
         ".NET 9",
